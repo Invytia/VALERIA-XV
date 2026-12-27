@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Valeria XV | Invytia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+:root{--ciruela:#4A2650;--orquidea:#80508A;--lila:#C7B2E3;--rosa:#F4C3DA;--petalo:#FFF6FB;--vidrio:rgba(255,249,253,.82)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:500 1.15rem/1.6 'Cormorant Garamond',Georgia,serif;color:var(--ciruela);background:var(--petalo)}
+body.cerrado{overflow:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url('assets/fondo.jpg') center/cover,linear-gradient(160deg,var(--rosa),var(--petalo),var(--lila))}
+h1,h2,.script{font-family:'Parisienne',cursive;font-weight:400;line-height:1.2}
+h2{font-size:2.6rem;margin-bottom:12px}
+h3{font-size:1.7rem;line-height:1.25}
+section{width:min(92%,480px);margin:28px auto;padding:38px 24px;text-align:center;background:var(--vidrio);border:1px solid #fff;border-radius:28px;box-shadow:0 12px 35px rgba(128,80,138,.14)}
+.arco{border-radius:240px 240px 28px 28px;padding:90px 24px 48px;margin-top:40px;outline:1px solid var(--lila);outline-offset:8px}
+h1{font-size:clamp(4.5rem,23vw,7rem);color:var(--orquidea)}
+.fecha{font-size:1.35rem;font-weight:700}
+.btn{display:inline-block;margin:8px 4px;padding:13px 26px;border-radius:50px;border:1.5px solid var(--ciruela);background:var(--ciruela);color:#fff;font:700 1rem 'Cormorant Garamond',serif;text-decoration:none;cursor:pointer}
+.btn.claro{background:#fff;color:var(--ciruela)}
+:focus-visible{outline:3px solid var(--orquidea);outline-offset:3px}
+
+/* Sobre */
+#portada{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;background:radial-gradient(ellipse at center,rgba(255,255,255,.8),rgba(255,255,255,.25) 75%),url('assets/entrada.jpg') center/cover,linear-gradient(var(--lila),var(--rosa));transition:opacity .9s,visibility .9s}
+#portada.fuera{opacity:0;visibility:hidden}
+.titulo{text-align:center;transition:opacity .4s}
+.titulo p{font-size:1.35rem;font-weight:700}
+.titulo h2{font-size:clamp(3.8rem,19vw,5.2rem);margin:0}
+#sobre{position:relative;width:min(84vw,320px);height:215px}
+#sobre>div{position:absolute}
+.fondo-s{inset:0;background:#A988C4;border-radius:12px;box-shadow:0 20px 35px rgba(74,38,80,.28)}
+.carta{left:16px;right:16px;top:12px;height:192px;padding-top:14px;background:#fff;border-radius:10px;text-align:center;z-index:2;transition:transform 1s ease .6s}
+.carta .script{font-size:2.8rem;line-height:1.3}
+.bolsa{inset:0;background:linear-gradient(#E3C3E4,#F6D0E2);clip-path:polygon(0 0,50% 50%,100% 0,100% 100%,0 100%);border-radius:12px;z-index:3}
+.solapa{left:0;right:0;top:0;height:128px;background:linear-gradient(#B99BD6,#D3B4E2);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s,z-index 0s .3s;z-index:4}
+.sello{width:64px;height:64px;left:calc(50% - 32px);top:92px;border-radius:50%;background:var(--orquidea);border:3px double #fff;color:#fff;font:2rem/56px 'Parisienne',cursive;text-align:center;z-index:5;transition:opacity .25s}
+.abierto .solapa{transform:scaleY(-1);z-index:1}
+.abierto .sello{opacity:0}
+.abierto .carta{transform:translateY(-145px)}
+.abierto~.btn,#portada.abriendo .titulo{opacity:0;pointer-events:none}
+
+#musica{display:none;position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40}
+.cuenta,.cal{display:grid;gap:8px}
+.cuenta{grid-template-columns:repeat(4,1fr)}
+.cuenta div{background:#fff;border-radius:40px;padding:14px 0;font-size:.95rem}
+.cuenta b{display:block;font-size:2rem;line-height:1.1}
+.cal{grid-template-columns:repeat(7,1fr);gap:4px;margin:14px 0}
+.cal span{aspect-ratio:1;display:grid;place-items:center}
+.cal .d{font-weight:700;color:var(--orquidea)}
+.cal .hoy{background:var(--orquidea);color:#fff;border-radius:50%;font-weight:700;box-shadow:0 0 0 4px var(--rosa)}
+iframe{display:block;width:100%;height:220px;border:0;border-radius:20px;margin:18px 0 10px}
+.linea{list-style:none;text-align:left;width:max-content;max-width:100%;margin:auto;border-left:2px solid var(--lila)}
+.linea li{position:relative;padding:10px 0 10px 24px}
+.linea li::before{content:"✿";position:absolute;left:-10px;top:12px;color:var(--orquidea);background:var(--petalo);border-radius:50%}
+.linea b{display:block;font-size:1.5rem}
+input,select,textarea{width:100%;padding:13px 18px;margin-bottom:12px;border-radius:18px;border:1px solid var(--lila);background:#fff;color:var(--ciruela);font:500 1.1rem 'Cormorant Garamond',serif}
+footer{text-align:center;padding:20px 20px 90px;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="cerrado">
+
+<audio id="audio" src="assets/song.mp3" loop preload="auto"></audio>
+<button id="musica" class="btn claro">Pausar música</button>
+
+<div id="portada">
+  <div class="titulo"><p>Mis XV años</p><h2>Valeria</h2></div>
+  <div id="sobre">
+    <div class="fondo-s"></div>
+    <div class="carta"><p class="script">Valeria</p><p>23 de enero de 2027</p></div>
+    <div class="bolsa"></div>
+    <div class="solapa"></div>
+    <div class="sello">V</div>
+  </div>
+  <button class="btn" id="abrir">Abrir invitación</button>
+</div>
+
+<main>
+<section class="arco">
+  <p class="fecha">Mis XV años</p>
+  <h1>Valeria</h1>
+  <p class="fecha">Sábado 23 de enero de 2027</p>
+</section>
+
+<section>
+  <p><em>Con mucha alegría quiero compartir contigo uno de los momentos más especiales de mi vida. Me encantaría que formaras parte de esta celebración tan importante para mí. Gracias por acompañarme y hacer aún más inolvidable este día. ¡Te espero con muchísimo cariño!</em></p>
+</section>
+
+<section>
+  <p>Con la bendición de mis padres</p>
+  <h3>Antonia y Abraham</h3>
+  <p style="margin-top:22px">Y en compañía de mis padrinos</p>
+  <h3>Mayra y Reymundo</h3>
+</section>
+
+<section>
+  <h2>Faltan</h2>
+  <div class="cuenta" id="cuenta">
+    <div><b id="d">0</b>días</div><div><b id="h">0</b>horas</div><div><b id="m">0</b>min</div><div><b id="s">0</b>seg</div>
+  </div>
+</section>
+
+<section>
+  <h2>Aparta la fecha</h2>
+  <h3>Enero 2027</h3>
+  <div class="cal" id="cal"></div>
+  <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=XV%20a%C3%B1os%20de%20Valeria&dates=20270123T180000/20270124T010000&ctz=America/Mexico_City&details=Ceremonia%2018%3A00%20h%20y%20recepci%C3%B3n%2020%3A00%20h&location=Parroquia%20San%20Maximiliano%20Mar%C3%ADa%20Kolbe%2C%20Le%C3%B3n%2C%20Gto.">Agregar a mi calendario</a>
+</section>
+
+<section>
+  <h2>Ceremonia religiosa</h2>
+  <h3>18:00 horas</h3>
+  <p><strong>Parroquia San Maximiliano María Kolbe</strong><br>Maestros 225, Col. Panorama, León, Gto.</p>
+  <iframe loading="lazy" title="Mapa de la parroquia" src="https://maps.google.com/maps?q=San+Maximiliano+Kolbe,+Maestros+225,+Panorama,+Leon,+Gto&z=16&output=embed"></iframe>
+  <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/WLmLY3WVvJ7uUa5UA?g_st=ic">Abrir en Google Maps</a>
+</section>
+
+<section>
+  <h2>Recepción</h2>
+  <h3>20:00 horas</h3>
+  <p><strong>Quinta San Francisco, Salón 1</strong><br>Paseo de los Ángeles y Medina 314, San Cayetano de Medina, León, Gto.</p>
+  <iframe loading="lazy" title="Mapa de la recepción" src="https://maps.google.com/maps?q=Quinta+San+Francisco,+Paseo+de+los+Angeles+314,+Leon,+Gto&z=16&output=embed"></iframe>
+  <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/bP4StpcqguwbWwA5A?g_st=ic">Abrir en Google Maps</a>
+</section>
+
+<section>
+  <h2>Itinerario</h2>
+  <ul class="linea">
+    <li><b>18:00</b>Ceremonia religiosa</li>
+    <li><b>20:00</b>Recepción</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Código de vestimenta</h2>
+  <h3>Formal</h3>
+</section>
+
+<section>
+  <h2>Confirma tu asistencia</h2>
+  <input id="nombre" placeholder="Nombre completo" aria-label="Nombre completo">
+  <select id="asiste" aria-label="Asistencia">
+    <option value="Sí asistiré">Sí, asistiré</option>
+    <option value="No podré asistir">No podré asistir</option>
+  </select>
+  <button class="btn" id="rsvp">Confirmar por WhatsApp</button>
+</section>
+
+<section>
+  <h2>Muro de deseos</h2>
+  <textarea id="mensaje" rows="4" placeholder="Déjale un mensaje a Valeria" aria-label="Mensaje"></textarea>
+  <input id="autor" placeholder="Tu nombre" aria-label="Tu nombre">
+  <button class="btn claro" id="deseo">Enviar mensaje</button>
+</section>
+</main>
+<footer>Invytia Essential</footer>
+
+<script>
+const WHATSAPP = '524777205944';
+const URL_SCRIPT = ''; // Pega aquí el Apps Script de ESTA clienta
+const $ = id => document.getElementById(id);
+const audio = $('audio'), musica = $('musica');
+
+$('abrir').onclick = () => {
+  $('abrir').disabled = true;
+  $('portada').classList.add('abriendo');
+  $('sobre').classList.add('abierto');
+  audio.play().then(() => musica.style.display = 'block').catch(() => {});
+  setTimeout(() => { $('portada').classList.add('fuera'); document.body.classList.remove('cerrado'); }, 3400);
+};
+musica.onclick = () => {
+  if (audio.paused) { audio.play(); musica.textContent = 'Pausar música'; }
+  else { audio.pause(); musica.textContent = 'Reanudar música'; }
+};
+
+// Calendario: el 1 de enero de 2027 cae en viernes (5 espacios en blanco)
+let cal = ['D','L','M','M','J','V','S'].map(x => `<span class="d">${x}</span>`).join('') + '<span></span>'.repeat(5);
+for (let i = 1; i <= 31; i++) cal += `<span${i === 23 ? ' class="hoy"' : ''}>${i}</span>`;
+$('cal').innerHTML = cal;
+
+// Cuenta atrás, hora del centro de México
+const meta = new Date('2027-01-23T18:00:00-06:00').getTime();
+function contar() {
+  const t = meta - Date.now();
+  if (t <= 0) { $('cuenta').style.display = 'block'; $('cuenta').textContent = '¡Llegó el gran día!'; return clearInterval(reloj); }
+  $('d').textContent = Math.floor(t / 864e5);
+  $('h').textContent = Math.floor(t / 36e5) % 24;
+  $('m').textContent = Math.floor(t / 6e4) % 60;
+  $('s').textContent = Math.floor(t / 1e3) % 60;
+}
+const reloj = setInterval(contar, 1000);
+contar();
+
+const whatsapp = texto => window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, '_blank');
+const guardar = datos => fetch(URL_SCRIPT, { method: 'POST', mode: 'no-cors', body: JSON.stringify(datos) });
+
+$('rsvp').onclick = () => {
+  const nombre = $('nombre').value.trim(), asistencia = $('asiste').value;
+  if (!nombre) return alert('Escribe tu nombre para confirmar');
+  // WhatsApp se abre primero para que el celular no lo bloquee
+  whatsapp(`¡Hola! Respuesta para los XV de Valeria.\nNombre: ${nombre}\nAsistencia: ${asistencia}`);
+  if (URL_SCRIPT) guardar({ tipo: 'confirmacion', nombre, asistencia }).catch(() => {});
+};
+
+$('deseo').onclick = async () => {
+  const mensaje = $('mensaje').value.trim(), nombre = $('autor').value.trim();
+  if (!mensaje || !nombre) return alert('Escribe tu mensaje y tu nombre');
+  if (!URL_SCRIPT) return whatsapp(`Mensaje para Valeria de ${nombre}: ${mensaje}`);
+  try {
+    await guardar({ tipo: 'deseo', nombre, mensaje });
+    $('mensaje').value = $('autor').value = '';
+    alert('¡Mensaje enviado!');
+  } catch (e) { alert('No se pudo enviar. Revisa tu conexión e intenta otra vez.'); }
+};
+</script>
+</body>
+</html>
